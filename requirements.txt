@@ -1,0 +1,9 @@
+# Packages needed to run the Snake Reinforcement Learning project
+# Install them inside a virtual enviornment (See README.md)
+# pip install -r requirements.txt
+
+pygame>=2.5 # Game window, keyboard input and frame clock
+torch>=2.0 # Neural Network, training and loading model/model.pth
+numpy>=1.24 # State arrays and action comparisons
+matplotlib>=3.7 # Live training chart
+ipython>=8.0 # Display helpers used by the training chat
