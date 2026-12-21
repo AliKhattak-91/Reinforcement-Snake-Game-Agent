@@ -13,7 +13,7 @@ def plot(scores, meanScore): # Redraw the chart of each games score and the runn
     plt.plot(scores) # Line of the score of every game
     plt.plot(meanScore) # Line of the average score so far
     plt.ylim(ymin=0) # Start the y axis at 0
-    plt.text(len(scores)-1, scores[-1], str[scores[-1]]) # write the latest score next to the end of its line
-    plt.text(len(meanScore) - 1, meanScore[-1], str[meanScore-1]) # write the latest average score next to the end of its line
+    plt.text(len(scores)-1, scores[-1], str(scores[-1]))  # Write the latest score next to the end of its line
+    plt.text(len(meanScore)-1, meanScore[-1], str(meanScore[-1]))  # Write the latest average next to the end of its line
     plt.show(block=False) # Show the window without pausing the program
     plt.pause(.1) # Pause 0.1 seconds so the window has time to redraw

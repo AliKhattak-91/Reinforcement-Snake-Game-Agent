@@ -16,13 +16,13 @@ class Linear_QNet(nn.Module): # A small neural network that preducts a Q value (
         qValues = self.linear2(hiddenActivites) # Second layers gives the Q value for each of the 3 actions
         return qValues # Return the predicted Q Values
     
-    def save(self, fileName = "mode.pth"): # Save the network's weight to ./model/<fileName>
+    def save(self, fileName = "model.pth"): # Save the network's weight to ./model/<fileName>
         modelFolderPath = "./model" # Folder where the model file is kept
         if not os.path.exists(modelFolderPath): # if the folder does not exist yet
             os.makedirs(modelFolderPath) # create it
 
         filePath = os.path.join(modelFolderPath, fileName) # Full path that is ./model/model.pth
-        torch.save(self.stateDict(), filePath) # write all layers weight to that file
+        torch.save(self.state_dict(), filePath) # write all layers weight to that file
 
 class QTrainer: # Trains the network with the Q Learning (Bellman Equation) update
     def __init__(self, model, learningRate, discountFactor): # model to train, step size, and how much future rewards count
@@ -36,11 +36,11 @@ class QTrainer: # Trains the network with the Q Learning (Bellman Equation) upda
         state = torch.tensor(state, dtype = torch.float) # Convert the state(s) to a float tensor
         nextState = torch.tensor(nextState, dtype=torch.float) # Convert the nextState(s) to a float tensor
         action = torch.tensor(action, dtype=torch.long) # Convert the action(s) to an integer tensor
-        reward = torch.tensor(reward, dtype=torch.long) # Convert the reward(s) to an integer tensor
+        reward = torch.tensor(reward, dtype=torch.float) # Convert the reward(s) to an integer tensor
 
         # A batch has shape(numberOfSamples, ValuesPerSample)
 
-        if len(state.shape == 1): # Only one sample was given (no batch dimension)
+        if len(state.shape) == 1: # Only one sample was given (no batch dimension)
             # Turn it into a batch of one: shape(1, valuesPerSample)
             state = torch.unsqueeze(state,0) # add the batch dimension to the state
             nextState = torch.unsqueeze(nextState,0) # add the batch dimension to the next state

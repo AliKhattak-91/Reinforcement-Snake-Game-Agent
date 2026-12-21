@@ -5,7 +5,7 @@ from collections import namedtuple # namedtuple: a lightweight class with named 
 import numpy as np # Numpy: used here to compare the action list against the possible actions
 
 pygame.init() # Start up every Pygame module (display, fonts, event) before using them
-scoreFont = pygame.font.SysFont("arial.tff", 25) # Font (size 25) used to draw the score text on screen
+scoreFont = pygame.font.SysFont("arial.ttf", 25) # Font (size 25) used to draw the score text on screen
 
 # Overview of what this game class offers the AI agent:
 # Reset                                                 -> start a new game after the snake dies
@@ -39,7 +39,7 @@ class SnakeGameAI: # the snake game, controlled by the ai agent instead of a key
         self.screenWidth = screenWidth # Remember the window width in pixels
         self.screenHeight = screenHeight # Remember the window height in pixels
         # Set up the display window
-        self.screen = pygame.display.set_mode(self.screenWidth, self.screenHeight) # Open the window we draw on
+        self.screen = pygame.display.set_mode((self.screenWidth, self.screenHeight)) # Open the window we draw on
         pygame.display.set_caption("Snake") # Text shown in the window's title bar
         self.frameClock = pygame.time.Clock() # Clock used to limit the game to GAME_SPEED_FPS frames per seconds
         self.reset() # Put the snake, score, and food in their starting state
@@ -54,7 +54,7 @@ class SnakeGameAI: # the snake game, controlled by the ai agent instead of a key
                           Point(self.head.x - (2*BLOCK_SIZE), self.head.y)] # Third segment: two blocks to the left of the head
 
         self.score = 0 # No food eaten yet
-        self.footPosition = None # No food yet, it is placed on the next line
+        self.foodPosition = None # No food yet, it is placed on the next line
         self.placeFood() # Put the food on a random empty cell
         self.frameCount = 0 # number of frames played in this game (used to stop endless loop)
 
@@ -83,7 +83,7 @@ class SnakeGameAI: # the snake game, controlled by the ai agent instead of a key
         # 3. Check whether the game is over
         reward = 0 # Default reward when nothing specials happen
         gameOver = False 
-        if self.isCollison() or self.frameCount > 100*len*(self.snakeBody): # hit a wall/itself or took too long without progress
+        if self.isCollison() or self.frameCount > 100*len(self.snakeBody): # hit a wall/itself or took too long without progress
             gameOver = True
             reward = -10 
             return reward, gameOver, self.score
@@ -137,9 +137,9 @@ class SnakeGameAI: # the snake game, controlled by the ai agent instead of a key
         directionClockwise = [Direction.RIGHT, Direction.DOWN, Direction.LEFT, Direction.UP] # Directions in clockwise order
         currentDirectionIndex = directionClockwise.index(self.direction) # Where the current direction sits in that left        
 
-        if np.arrayEqual(action, [1,0,0]): # Go Straight Action
+        if np.array_equal(action, [1,0,0]): # Go Straight Action
             newDirection = directionClockwise[currentDirectionIndex] # Keep the same direction 
-        elif np.arrayEqual(action, [0,1,0]): # Turn Right Action
+        elif np.array_equal(action, [0,1,0]): # Turn Right Action
             nextDirectionIndex = (currentDirectionIndex + 1) % 4 # One Step ClockWise (Wraps around after UP)
             newDirection = directionClockwise[nextDirectionIndex] # right turn: Right -> Down -> Left -> Up
         else: # Turn Left Action
